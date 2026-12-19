@@ -412,6 +412,19 @@ table.list{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed
   .list .tag{font-size:12px;padding-inline:4px}
   .sheet .btn{font-size:15px}
 }
+/* スタートリスト・記録（公開された種目だけ。得点は出さない） */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 20px;border-radius:15px;background:var(--soft)}
+.seg button{min-height:46px;padding:4px 6px;border-radius:11px;font-size:15px;font-weight:800;line-height:1.3;color:#575e67}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.evtabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.evtabs button{min-height:44px;padding:6px 14px;border-radius:22px;box-shadow:inset 0 0 0 1.5px #c3c9ce;background:#fff;font-size:14px;font-weight:700;line-height:1.3;word-break:normal}
+.evtabs button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.board-note{margin:0 0 2px}
+.lane{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:8px;padding:0 5px;border-radius:12px;background:var(--ink);color:#fff;font:800 13px/1 var(--latin);vertical-align:1px}
+.lane:empty{display:none}
+.list .sx{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.list .mk{font:800 18px/1.2 var(--latin);letter-spacing:-.02em;white-space:nowrap}
+.list .mk.ja{font:700 14px/1.2 var(--ui);letter-spacing:0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){
   *,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
@@ -1010,9 +1023,14 @@ html.vh-started .entrance{animation:none}
     <!-- エントリー一覧 -->
     <div class="panel sheet" id="p-list" hidden>
         <div class="meet-id"><div class="brand" role="img" aria-label="VIRDS × HappinessAC"><i class="virds"></i><i class="cross"></i><i class="happiness"></i></div><div class="strip-title"><b class="sr-only">VH GAMES</b><svg class="vh-mark mini" viewBox="56 0 662 100" aria-hidden="true"><use href="#vh-type"/></svg> <span>2027.2.23</span></div></div>
-      <h1 class="headline">エントリー一覧</h1>
-      <p class="lead">申し込むと、<wbr>すぐに<wbr>ここへ出ます。<wbr>名前は<wbr>ひらがなで<wbr>表示し、<wbr>大会後に<wbr>削除します。</p>
+      <h1 class="headline" id="listHead">エントリー一覧</h1>
+      <div class="seg" id="boardSeg" role="group" aria-label="表示の切り替え" hidden>
+        <button type="button" data-view="entries" aria-pressed="true">エントリー</button>
+        <button type="button" data-view="board" aria-pressed="false">スタートリスト・<wbr>記録</button>
+      </div>
+      <p class="lead" id="listLead">申し込むと、<wbr>すぐに<wbr>ここへ出ます。<wbr>名前は<wbr>ひらがなで<wbr>表示し、<wbr>大会後に<wbr>削除します。</p>
       <div id="listBox" aria-live="polite"></div>
+      <div id="boardBox" aria-live="polite" hidden></div>
       <button type="button" class="btn o" id="reload"><svg class="ico" aria-hidden="true"><use href="#refresh"/></svg>最新の状態に更新</button>
     </div>
   </main>
@@ -1076,7 +1094,8 @@ pwInput.addEventListener('input',()=>gateError(''));
 function openGate(msg=''){
   PW='';store.clear();ENTRIES=null;fetched=0;
   requestNo++;loading=false;$('reload').disabled=false;
-  $('listBox').replaceChildren();
+  $('listBox').replaceChildren();$('boardBox').replaceChildren();
+  HAS_BOARD=false;BOARD=null;boardSeen=false;setListView('entries');
   document.body.classList.remove('app');
   $('app').hidden=true;$('gate').hidden=false;
   pwInput.value='';showPw(false);gateError(msg);
@@ -1335,6 +1354,12 @@ function take(res){
   ENTRIES=res.entries||[];
   if(res.info)INFO=res.info;
   fetched=Date.now();applyInfo();
+  if('board' in res){
+    HAS_BOARD=!!res.board;
+    // スタートリストが公開されたら、この画面は「スタートリスト・記録」から開く
+    if(HAS_BOARD&&!boardSeen){boardSeen=true;listView='board';}
+    setListView(listView);
+  }
 }
 function refresh(){return loadList(true);}
 async function loadList(quiet=false){
@@ -1377,7 +1402,64 @@ function renderList(){
   else if(loading)$('listBox').innerHTML='<p class="empty">読み込み中…</p>';
   else loadList();
 }
-$('reload').onclick=()=>loadList();
+$('reload').onclick=()=>{loadList();if(listView==='board')loadBoard();};
+
+/* スタートリスト・記録。受付から来るのは、公開された種目の名前（ひらがな）・学年・記録だけ。得点や基準記録は来ない。 */
+let HAS_BOARD=false,BOARD=null,boardSeen=false,listView='entries',boardEv='',boardLoading=false,boardTimer;
+const LEAD_ENTRIES=$('listLead').innerHTML;
+function fmtMark(ev,mark){
+  const v=+mark;if(!mark||!(v>0))return '';
+  if(ev==='100m'||ev==='800m'){
+    if(v<60)return v.toFixed(2);
+    const m=Math.floor(v/60),sec=v-m*60;
+    return m+':'+(sec<10?'0':'')+sec.toFixed(2).replace(/0$/,'').replace(/\.0$/,'');
+  }
+  const cm=Math.round(v*100);return Math.floor(cm/100)+'m'+String(cm%100).padStart(2,'0');
+}
+function setListView(v){
+  listView=v==='board'&&HAS_BOARD?'board':'entries';
+  const board=listView==='board';
+  $('boardSeg').hidden=!HAS_BOARD;
+  $('boardSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===listView)));
+  $('listBox').hidden=board;$('boardBox').hidden=!board;
+  $('listHead').textContent=board?'スタートリスト・記録':'エントリー一覧';
+  $('listLead').innerHTML=board?'公開された<wbr>種目から<wbr>出ます。<wbr>記録は、<wbr>入りしだい<wbr>のります。<wbr>名前は<wbr>ひらがなで<wbr>表示します。':LEAD_ENTRIES;
+  clearInterval(boardTimer);
+  if(!board)return;
+  if(BOARD)drawBoard();
+  loadBoard();
+  // 開いているあいだは1分ごとに新しくする（速報）
+  boardTimer=setInterval(()=>{if(!document.hidden&&!$('p-list').hidden&&listView==='board')loadBoard(true);},60000);
+}
+async function loadBoard(quiet=false){
+  if(boardLoading||!PW)return;
+  boardLoading=true;
+  if(!BOARD&&!quiet)$('boardBox').innerHTML='<p class="empty">読み込み中…</p>';
+  try{
+    const res=await api('board',{});
+    if(res?.code==='pw'){openGate(changed);return;}
+    if(!res?.ok)throw new Error('net');
+    BOARD=res.board;
+    if(listView==='board')drawBoard();
+  }catch(err){
+    if(!BOARD&&listView==='board')$('boardBox').innerHTML='<p class="err">読み込めませんでした。電波のよいところで、もう一度「最新の状態に更新」を押してください。</p>';
+  }finally{boardLoading=false;}
+}
+function drawBoard(){
+  const box=$('boardBox'),evs=BOARD?.events||[];
+  if(!evs.length){box.innerHTML='<p class="empty">まだ公開されていません。</p>';return;}
+  if(!evs.some(e=>e.name===boardEv))boardEv=evs[0].name;
+  const ev=evs.find(e=>e.name===boardEv),track=ev.name==='100m'||ev.name==='800m';
+  const result=r=>r.st==='DNS'?'<b class="mk ja">欠場</b>':r.st==='NM'?'<b class="mk ja">記録なし</b>':r.mark?`<b class="mk">${esc(fmtMark(ev.name,r.mark))}</b>`:'';
+  box.innerHTML=`<div class="evtabs" role="group" aria-label="種目">${evs.map(e=>`<button type="button" data-ev="${esc(e.name)}" aria-pressed="${e.name===boardEv}">${esc(e.name)}</button>`).join('')}</div>
+    <p class="small board-note">${ev.results?'記録は、入りしだいのります。':'スタートリストです。'}　更新 ${esc(BOARD.updated||'')}</p>`+
+    ev.groups.map(g=>`<section class="heat"><h2>${esc(g.name)}<small>${g.rows.length}人</small></h2>
+      <table class="list" aria-label="${esc(g.name)}"><thead><tr><th>${track?'レーン':'順'}・名前</th><th>学年</th><th>${ev.results?'記録':'部門'}</th></tr></thead><tbody>${
+      g.rows.map(r=>`<tr><td><i class="lane">${esc(r.no)}</i>${esc(r.kana)}</td><td>${esc(r.grade)}<small class="sx">${esc(r.sex)}</small></td><td>${ev.results?result(r):(r.div===TEAM?'<span class="tag team">チーム対抗</span>':'<span class="tag">オープン</span>')}</td></tr>`).join('')
+    }</tbody></table></section>`).join('');
+  box.querySelectorAll('.evtabs button').forEach(b=>b.onclick=()=>{boardEv=b.dataset.ev;drawBoard();});
+}
+$('boardSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>setListView(b.dataset.view));
 
 /* はじまり */
 countdown();addPerson();PW=store.get();
