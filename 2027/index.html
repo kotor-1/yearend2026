@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>チーム内記録会 2027.2.23｜VIRDS × HappinessAC</title>
+<meta name="description" content="VIRDS・HappinessAC チーム内記録会。2027年2月23日（火・祝）秦野カルチャーパーク陸上競技場。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 白地に黒文字。ショッキングピンクは「押せるもの」「いま大事なもの」だけに使う。
+   スマホは親指の届く下タブ、広い画面ではヘッダー下にタブ */
+:root{
+  --bg:#ffffff; --ink:#0d0d0f; --ink2:#4a4a52; --muted:#6e6e78; --line:#e6e6ea; --soft:#f5f5f7;
+  --pink:#ff1a8c; --pink-t:#d4006f; --pink-soft:#ffe6f2; --on-pink:#ffffff; --bar:#0d0d0f; --on-bar:#ffffff; --err:#c4002b;
+  --font-ui:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+  --font-num:"Barlow Condensed","Noto Sans JP","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0c0f; --ink:#f4f4f6; --ink2:#c2c2cc; --muted:#9a9aa6; --line:#2a2a31; --soft:#17171c;
+    --pink:#ff3d9e; --pink-t:#ff6db6; --pink-soft:#3a1028; --bar:#f4f4f6; --on-bar:#0c0c0f; --err:#ff6b8a;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+body.app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+.nw{display:inline-block}
+#people,#listBox,#doneList,#gate input{word-break:normal}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;line-height:1.3;text-wrap:balance}
+.num{font-family:var(--font-num);font-style:italic;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- ヘッダー ---------- */
+.brand{display:flex;align-items:center;gap:8px;padding:14px 0;font-weight:900;font-size:14px}
+.brand i{width:22px;height:14px;background:var(--pink);transform:skewX(-20deg)}
+.brand i.v{width:12px;background:#2fdc85;margin-right:-4px} /* VIRDS グリーン */
+.title{margin-top:6px;font-size:clamp(28px,8vw,40px);font-weight:900}
+.title .num{color:var(--pink-t);font-size:1.15em}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px;align-items:center}
+.meta .d{font-size:64px;line-height:.9}
+.meta .d small{display:block;font-size:21px}
+.meta b{font-size:16px;line-height:1.45}
+.facts{list-style:none;margin:14px 0 0;padding:0;font-size:15px}
+.facts li{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts li > span:first-child{flex:none;width:5.2em;color:var(--muted)}
+.facts small{color:var(--muted);font-size:13px}
+.count{display:flex;align-items:center;gap:10px;margin-top:16px;background:var(--bar);color:var(--on-bar);padding:10px 16px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.count .num{font-size:36px;line-height:1;color:var(--pink)}
+
+/* ---------- タブ ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;margin:0 auto}
+.tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;padding:9px 0 7px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:700}
+.tabbar svg{width:24px;height:24px}
+.tabbar a[aria-current="page"]{color:var(--pink-t)}
+.tabbar a[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--pink)}
+@media (min-width:900px){
+  body.app{padding-bottom:0}
+  .tabbar{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);margin-top:24px}
+  .tabbar a{flex-direction:row;justify-content:center;gap:8px;font-size:15px;min-height:56px}
+  .tabbar svg{width:20px;height:20px}
+  .tabbar a[aria-current="page"]::before{top:auto;bottom:-1px}
+}
+
+/* ---------- 共通 ---------- */
+main{padding-bottom:24px}
+.panel{scroll-margin-top:64px}
+h2{display:flex;align-items:center;gap:10px;margin:40px 0 14px;font-size:22px;font-weight:900}
+h2::before{content:"";flex:none;width:14px;height:22px;background:var(--pink);transform:skewX(-20deg)}
+h3{font-size:17px;font-weight:900}
+.lead{color:var(--ink2);margin:-4px 0 12px;font-size:15px}
+.small{font-size:14px;color:var(--ink2)}
+ul.dots{margin:10px 0 0;padding-left:1.2em;color:var(--ink2);font-size:15px}
+ul.dots li+li{margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo > div{background:var(--soft);padding:16px}
+.duo p{margin-top:6px;font-size:15px;color:var(--ink2)}
+.duo .k{display:block;font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border:1.5px solid currentColor;white-space:nowrap;line-height:1.5}
+.tag.p{color:var(--pink-t)}
+.tag.f{background:var(--pink);border-color:var(--pink);color:var(--on-pink)}
+.alert{border-left:4px solid var(--pink);background:var(--pink-soft);padding:12px 14px;margin-top:12px;font-size:15px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:56px;margin-top:14px;padding:10px 16px;border:0;background:var(--pink);color:var(--on-pink);font-weight:900;font-size:17px;text-decoration:none;text-align:center;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* タイムテーブル */
+.tt{list-style:none;margin:0;padding:0}
+.tt li{display:grid;grid-template-columns:4.3em 1fr;gap:10px;align-items:center;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tt li:first-child{border-top:1px solid var(--line)}
+.tt .t{font-size:25px}
+.tt .e{font-weight:700;line-height:1.45}
+.tt .e small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.tt .no{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;background:var(--ink);color:var(--bg);font-family:var(--font-num);font-style:italic;font-weight:800;font-size:15px;vertical-align:2px}
+
+/* 種目・表彰 */
+.evrow{display:grid;grid-template-columns:5.4em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.evrow:first-of-type{border-top:1px solid var(--line)}
+.evrow b{font-size:15px;line-height:1.5}
+.evrow b .no{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;background:var(--ink);color:var(--bg);font-family:var(--font-num);font-style:italic;font-weight:800;font-size:15px}
+.evrow span{font-weight:700}
+.evrow .or{margin:0 .4em;color:var(--muted);font-weight:400;font-size:13px}
+.formula{background:var(--soft);padding:14px 16px;font-size:15px}
+.formula + .formula{margin-top:8px}
+.formula b{display:block;font-size:13px;color:var(--pink-t)}
+
+/* ---------- 入り口（パスワード） ---------- */
+#gate{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-bottom:10vh}
+#gate .title{margin-top:0}
+#gate form{margin-top:22px}
+#gate label{display:block;font-weight:700;font-size:15px}
+
+/* ---------- フォーム ---------- */
+.card{background:var(--soft);padding:16px;margin-top:12px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card-h h3 .num{color:var(--pink-t);font-size:22px;margin-right:4px}
+.rm{border:0;background:transparent;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:40px;padding:0 4px;font-size:14px}
+.f{margin-top:14px}
+.f > label,.f > .lab{display:block;font-weight:700;font-size:15px}
+.f .hint{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.req{color:var(--pink-t);font-size:12px;font-weight:900;margin-left:6px}
+input[type=text],input[type=tel],select,textarea{display:block;width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--line);border-radius:0;background:var(--bg);min-height:48px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opts.c2{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;line-height:1.4}
+.opt input{flex:none;width:20px;height:20px;accent-color:var(--pink);margin:0}
+.opt:has(input:checked){border-color:var(--pink);background:var(--pink-soft);font-weight:700}
+.opt:has(input:disabled){opacity:.55;cursor:default}
+.opt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.grp{margin-top:10px;padding:12px;border-left:4px solid var(--pink);background:var(--bg)}
+.grp .lab{font-size:14px;font-weight:900}
+.grp .lab small{font-weight:400;color:var(--muted);margin-left:6px}
+.err{display:block;margin-top:6px;color:var(--err);font-size:13px;font-weight:700}
+.bad{border-color:var(--err)!important}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+.done{margin-top:24px;padding:20px 16px;background:var(--pink-soft)}
+.done h2{margin-top:0}
+.sum{margin-top:12px;border-top:1px solid var(--line)}
+.sum > div{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sum > div b{flex:none;width:7.5em}
+
+/* ---------- 一覧 ---------- */
+.ecount{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ecount .num{font-size:48px;line-height:1;color:var(--pink-t)}
+.ecount small{color:var(--ink2);font-size:14px}
+.heat{margin-top:18px}
+.heat h4{margin:0 0 4px;font-size:14px;font-weight:900;color:var(--ink2)}
+table.list{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed}
+table.list th{font-size:12px;color:var(--muted);font-weight:700;text-align:left;padding:6px 0;border-bottom:2px solid var(--ink)}
+table.list th:first-child{width:50%}
+table.list th:last-child{width:30%}
+table.list td{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+table.list .r{text-align:right}
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:16px 0;background:var(--soft)}
+
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
+
+@media (max-width:560px){
+  .duo{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== 入り口：特設サイトのパスワード ===================== -->
+<div class="wrap" id="gate" hidden>
+  <div class="brand"><i class="v"></i><i></i>VIRDS × HAPPINESS AC</div>
+  <h1 class="title">チーム内記録会 <span class="num">2027</span></h1>
+  <p class="lead" style="margin-top:8px">2027年2月23日<wbr>（火・祝）<wbr>秦野カルチャーパーク陸上競技場</p>
+  <form id="gateForm" novalidate>
+    <label for="gatePw">特設サイトの<wbr>パスワード</label>
+    <input type="text" id="gatePw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text">
+    <p class="err" id="gateErr" hidden></p>
+    <button type="submit" class="btn" id="gateBtn">ひらく</button>
+    <p class="note">パスワードは、<wbr>開催要項の<wbr>お知らせに<wbr>書いてあります。</p>
+  </form>
+</div>
+
+<!-- ===================== 本体 ===================== -->
+<div id="app" hidden>
+
+<header class="wrap">
+  <div class="brand"><i class="v"></i><i></i>VIRDS × HAPPINESS AC</div>
+  <h1 class="title">チーム内記録会 <span class="num">2027</span></h1>
+  <div class="meta">
+    <div class="d num">2.23<small>TUE 祝</small></div>
+    <b>秦野カルチャーパーク<br>陸上競技場</b>
+  </div>
+  <ul class="facts">
+    <li><span>集合</span><span><span class="nw">8:30</span> <small>チーム対抗の<wbr>部</small></span></li>
+    <li><span>競技開始</span><span class="nw">9:30</span></li>
+    <li><span>解散</span><span class="nw">16:30</span></li>
+    <li><span>参加費</span><span><span class="nw">1名 1,000円</span> <small>当日現金</small></span></li>
+  </ul>
+  <div class="count" id="countdown" hidden></div>
+  <a class="btn" href="#entry">エントリーする</a>
+</header>
+
+<nav class="tabbar" aria-label="画面の切り替え">
+  <div class="in">
+    <a href="#info" data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>大会案内</a>
+    <a href="#entry" data-tab="entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg>申し込む</a>
+    <a href="#list" data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>エントリー一覧</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ===================== 大会案内 ===================== -->
+<div class="panel" id="p-info">
+
+  <section>
+    <h2>参加部門</h2>
+    <div class="duo">
+      <div><span class="k">01</span><h3>チーム対抗の<wbr>部</h3><p>集合から<wbr>解散まで、<wbr>1日参加できる<wbr>人の<wbr>部門です。<wbr>クラスや<wbr>学年に<wbr>関係なく<wbr>チームを<wbr>組み、<wbr>交流しながら<wbr>競技を<wbr>楽しみます。<b><wbr>表彰が<wbr>あります。</b></p><p class="small">※体調不良を<wbr>除き、<wbr>必ず<wbr>当日に<wbr>参加できる<wbr>人だけ申し込めます。</p></div>
+      <div><span class="k">02</span><h3>オープン参加の<wbr>部</h3><p>出たい<wbr>種目だけ、<wbr>気軽に<wbr>参加できる<wbr>部門です。<b><wbr>表彰の<wbr>対象には<wbr>入りません。</b></p><p class="small">※出る<wbr>種目の<wbr>競技開始30分前までに<wbr>来て、<wbr>各自で<wbr>ウォーミングアップを<wbr>します。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>種目</h2>
+    <div class="evrow"><b><span class="no">1</span>投げる</b><span><wbr>ジャベリックボール投げ<span class="or">または</span><wbr>150gボール投げ</span></div>
+    <div class="evrow"><b><span class="no">2</span>走る</b><span><wbr>100m<span class="or">または</span><wbr>800m</span></div>
+    <div class="evrow"><b><span class="no">3</span>跳ぶ</b><span><wbr>走り幅跳び<span class="or">または</span><wbr>走り高跳び</span></div>
+    <div class="evrow"><b>リレー</b><span>チーム対抗リレー</span></div>
+    <ul class="dots">
+      <li>チーム対抗の<wbr>部は、<wbr>①②③から<wbr>1種目ずつ<wbr>選びます。</li>
+      <li>オープン参加の<wbr>部は、<wbr>出たい<wbr>種目だけ<wbr>選びます。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>タイムテーブル</h2>
+    <ul class="tt">
+      <li><span class="t num">8:30</span><span class="e">集合<small>チーム対抗の<wbr>部</small></span></li>
+      <li><span class="t num">9:30</span><span class="e"><span class="no">1</span>ジャベリックボール投げ／150gボール投げ</span></li>
+      <li><span class="t num">11:00</span><span class="e"><span class="no">2</span>100m／800m</span></li>
+      <li><span class="t num">13:30</span><span class="e"><span class="no">3</span>走り幅跳び</span></li>
+      <li><span class="t num">14:30</span><span class="e"><span class="no">3</span>走り高跳び</span></li>
+      <li><span class="t num">15:45</span><span class="e">チーム対抗リレー</span></li>
+      <li><span class="t num">16:15</span><span class="e">結果<wbr>発表・写真撮影</span></li>
+      <li><span class="t num">16:30</span><span class="e">解散</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>表彰</h2>
+    <p class="lead">チーム対抗の<wbr>部が<wbr>対象です。</p>
+    <div class="formula"><b>ハピネス賞<wbr>（3位まで）</b><wbr>3種目の<wbr>合計得点が<wbr>高い<wbr>人</div>
+    <div class="formula"><b>VIRDS賞<wbr>（3位まで）</b><wbr>3種目ぜんぶできた人。<wbr>得意な<wbr>種目と<wbr>苦手な<wbr>種目の<wbr>得点の<wbr>差が<wbr>小さい<wbr>人</div>
+    <div class="formula"><b>チーム対抗 優勝</b>優勝した<wbr>チームを<wbr>表彰します</div>
+    <ul class="dots">
+      <li>得点は、<wbr>学年・性別ごとの<wbr>得点表で<wbr>出します。</li>
+      <li>同じ<wbr>人が<wbr>両方の<wbr>賞に<wbr>入る<wbr>ことは<wbr>ありません。<wbr>次の<wbr>人が<wbr>くり上がります。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>参加できる<wbr>人</h2>
+    <ul class="dots" style="margin-top:0">
+      <li>HappinessAC・VIRDSの<wbr>会員</li>
+      <li>会員の<wbr>兄弟姉妹</li>
+      <li>会員の<wbr>お友達、<wbr>会員の<wbr>兄弟姉妹の<wbr>お友達</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>申し込みの<wbr>締切</h2>
+    <div class="duo">
+      <div><h3>チーム対抗の<wbr>部</h3><p><b class="nw">2月16日（火）まで</b></p></div>
+      <div><h3>オープン参加の<wbr>部</h3><p><b class="nw">2月22日（月）<wbr>17:00まで</b></p></div>
+    </div>
+    <p class="small" style="margin-top:10px">この<wbr>ページの<wbr>「申し込む」から<wbr>入力すると、<wbr>その<wbr>場で<wbr>エントリーが<wbr>完了します。<wbr>「エントリー一覧」ですぐに<wbr>確認できます。</p>
+    <a class="btn" href="#entry">エントリーする</a>
+    <a class="btn o" href="#list">エントリー一覧を<wbr>見る</a>
+  </section>
+
+  <section>
+    <h2>雨天の<wbr>場合</h2>
+    <p>対応は<wbr>検討中です。<wbr>決まりしだい、<wbr>お知らせします。</p>
+  </section>
+</div>
+
+<!-- ===================== 申し込む ===================== -->
+<div class="panel" id="p-entry" hidden>
+
+  <div id="vClosed" hidden>
+    <h2>エントリー</h2>
+    <p class="empty">エントリーの<wbr>受付は<wbr>終了しました。</p>
+    <a class="btn o" href="#list">エントリー一覧を<wbr>見る</a>
+  </div>
+
+  <form id="vForm" novalidate>
+    <h2>参加する<wbr>人</h2>
+    <p class="lead">兄弟姉妹や<wbr>お友達も、<wbr>「参加者を<wbr>追加」で<wbr>まとめて<wbr>申し込めます。</p>
+    <div id="people"></div>
+    <button type="button" class="btn o" id="add">＋ 参加者を<wbr>追加</button>
+
+    <h2>申し込む<wbr>人<wbr>（保護者）</h2>
+    <div class="card" style="margin-top:0">
+      <div class="f" style="margin-top:0"><label for="gName">保護者の<wbr>お名前<span class="req">必須</span></label><input type="text" id="gName" autocomplete="name"></div>
+      <div class="f"><label for="gTel">当日つながる<wbr>電話番号<span class="req">必須</span><span class="hint"><wbr>当日の<wbr>緊急連絡だけに<wbr>使います</span></label><input type="tel" id="gTel" inputmode="tel" autocomplete="tel" placeholder="09012345678"></div>
+      <div class="f"><label for="venue">会員が<wbr>通っている<wbr>会場<span class="req">必須</span></label>
+        <select id="venue"></select>
+        <input type="text" id="venueOther" placeholder="会場・クラスの名前" hidden>
+      </div>
+      <div class="f" id="memberBox" hidden><label for="memberName">会員の<wbr>お名前<span class="req">必須</span><span class="hint">兄弟姉妹・<wbr>お友達が<wbr>参加する<wbr>場合、<wbr>つながりの<wbr>ある<wbr>会員の<wbr>名前</span></label><input type="text" id="memberName"></div>
+      <div class="f"><label for="memo">自由記入欄<span class="hint">連絡しておきたいことが<wbr>あれば</span></label><textarea id="memo"></textarea></div>
+    </div>
+
+    <div class="card" id="teamOk" hidden>
+      <label class="opt"><input type="checkbox" id="okAll"><span>チーム対抗の<wbr>部の<wbr>人は、<wbr>集合<wbr>（8:30）から<wbr>解散<wbr>（16:30）まで<wbr>参加できます<small><wbr>体調不良を<wbr>除き、<wbr>必ず<wbr>当日に<wbr>参加できる<wbr>人だけエントリーできます</small></span></label>
+    </div>
+    <p class="err" id="formErr" hidden></p>
+    <button type="submit" class="btn" id="send">この<wbr>内容で<wbr>エントリーする</button>
+    <p class="note">参加費は<wbr>1名1,000円です。<wbr>送信後すぐに<wbr>「エントリー一覧」で<wbr>確認できます。</p>
+  </form>
+
+  <div id="vDone" hidden>
+    <div class="done">
+      <h2>エントリーが<wbr>完了しました</h2>
+      <p id="doneLead"></p>
+      <div class="sum" id="doneList"></div>
+    </div>
+    <a class="btn" href="#list">エントリー一覧で<wbr>確認する</a>
+    <button type="button" class="btn o" id="again">続けて<wbr>別の<wbr>人を<wbr>申し込む</button>
+    <p class="note">内容の<wbr>変更・キャンセルは、<wbr>コーチまで<wbr>連絡してください。</p>
+  </div>
+</div>
+
+<!-- ===================== エントリー一覧 ===================== -->
+<div class="panel" id="p-list" hidden>
+  <h2>エントリー一覧</h2>
+  <p class="lead">申し込むと、<wbr>すぐに<wbr>ここへ<wbr>出ます。<wbr>名前は<wbr>ひらが<wbr>なで<wbr>表示し、<wbr>大会後に<wbr>削除します。</p>
+  <div id="listBox"></div>
+  <button type="button" class="btn o" id="reload">最新の<wbr>状態に<wbr>更新</button>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">VIRDS × HAPPINESS AC TEAM RECORD MEET 2027</div>
+</footer>
+
+</div>
+
+<script>
+'use strict';
+/* ====== 設定 ======
+   エントリーは、Googleスプレッドシート「チーム内記録会2027 エントリー（ホームページ受付）」に1人1行で入る。
+   パスワード・締切・受付の開始/停止は、そのスプレッドシートの「設定」シートで変えられる。
+   パスワードはこのページの中には書かない（受付側で確かめる）。 */
+const CONFIG={ENDPOINT:'https://script.google.com/macros/s/AKfycbxa-3fL0bCnkGUfbDmnhIwiJSKxtlnwpi6LB7JqTZxC5FA-cE8_3wO_DzIWIHjqehYL/exec'};
+const PW_KEY='kirokukai2027.pw';
+const GRADES=['小1','小2','小3','小4','小5','小6','中1','中2','中3','高校生以上'];
+const RELS=['会員本人','会員の兄弟姉妹','会員のお友達','兄弟姉妹のお友達'];
+const VENUES=['秦野','大和','平塚','鎌倉','大磯','小田原'];
+const EVENTS=[
+  {key:'throw',label:'① 投げる',time:'9:30〜',opts:['ジャベリックボール投げ','150gボール投げ']},
+  {key:'run',  label:'② 走る',  time:'11:00〜',opts:['100m','800m']},
+  {key:'jump', label:'③ 跳ぶ',  time:'',opts:['走り幅跳び（13:30〜）','走り高跳び（14:30〜）']}
+];
+const TEAM='チーム対抗', OPEN='オープン参加';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toHira=s=>String(s).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const isKana=s=>/^[\u3041-\u3096\u30fc\s　]+$/.test(s);
+const store={
+  get(){try{return localStorage.getItem(PW_KEY)||'';}catch(e){return'';}},
+  set(v){try{localStorage.setItem(PW_KEY,v);}catch(e){}},
+  clear(){try{localStorage.removeItem(PW_KEY);}catch(e){}}
+};
+let PW='', INFO={teamOpen:true,openOpen:true,teamDeadline:'',openDeadline:''}, ENTRIES=null, seq=0, fetched=0;
+
+/* ---------- 受付（スプレッドシート）とのやりとり ---------- */
+async function api(action,body,pw){
+  const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...body,action,pw:pw??PW})});
+  if(!r.ok)throw new Error('net');
+  try{return await r.json();}catch(e){throw new Error('net');}
+}
+
+/* ---------- 入り口 ---------- */
+function openGate(msg){
+  PW='';store.clear();
+  document.body.classList.remove('app');
+  $('app').hidden=true;$('gate').hidden=false;
+  $('gateErr').textContent=msg||'';$('gateErr').hidden=!msg;
+}
+function openApp(){
+  document.body.classList.add('app');
+  $('gate').hidden=true;$('app').hidden=false;
+  showTab(false);
+}
+$('gateForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=$('gatePw').value.normalize('NFKC').trim(), btn=$('gateBtn'), er=$('gateErr');
+  if(!v){er.textContent='パスワードを入れてください。';er.hidden=false;return;}
+  btn.disabled=true;btn.textContent='確認中…';er.hidden=true;
+  try{
+    const res=await api('list',{},v);
+    if(res&&res.ok){PW=v;store.set(v);take(res);$('gatePw').value='';openApp();}
+    else{er.textContent=res&&res.code==='pw'?'パスワードがちがいます。':(res&&res.message)||'ひらけませんでした。もう一度お試しください。';er.hidden=false;}
+  }catch(err){er.textContent='つながりませんでした。電波のよいところで、もう一度お試しください。';er.hidden=false;}
+  finally{btn.disabled=false;btn.textContent='ひらく';}
+});
+
+/* ---------- タブ（#info / #entry / #list） ---------- */
+const TABS=['info','entry','list'];
+function showTab(scroll){
+  if($('app').hidden)return;
+  const h=location.hash.slice(1), t=TABS.includes(h)?h:'info';
+  TABS.forEach(k=>$('p-'+k).hidden=k!==t);
+  document.querySelectorAll('.tabbar a').forEach(a=>{
+    if(a.dataset.tab===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(t==='list')renderList();
+  else if(t==='entry'&&Date.now()-fetched>60e3)refresh();  // 締切の状態を新しくしておく
+  if(scroll)$('p-'+t).scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',()=>showTab(true));
+
+/* ---------- あと何日（日本時間） ---------- */
+(()=>{
+  const j=new Date(Date.now()+9*3600e3);
+  const days=Math.round((Date.UTC(2027,1,23)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/864e5), el=$('countdown');
+  if(days>0)el.innerHTML=`<span>記録会まで あと</span><span class="num">${days}</span><span>日</span>`;
+  else if(days===0)el.innerHTML='<span>本日開催！</span>';
+  else return;
+  el.hidden=false;
+})();
+
+/* ---------- 参加者カード ---------- */
+function personCard(){
+  const id=++seq, n=`p${id}`;
+  const el=document.createElement('div');
+  el.className='card';el.dataset.id=id;
+  el.innerHTML=`
+    <div class="card-h"><h3><span class="num"></span>人目</h3><button type="button" class="rm">この人を外す</button></div>
+    <div class="f" style="margin-top:0"><label for="${n}name">参加者本人の氏名<span class="req">必須</span></label><input type="text" id="${n}name" data-k="name" placeholder="秦野 太郎"></div>
+    <div class="f"><label for="${n}kana">ふりがな<span class="req">必須</span><span class="hint">ひらがな（カタカナでも可）</span></label><input type="text" id="${n}kana" data-k="kana" placeholder="はだの たろう"></div>
+    <div class="two">
+      <div class="f"><label for="${n}grade">学年<span class="req">必須</span></label><select id="${n}grade" data-k="grade"><option value="">選ぶ</option>${GRADES.map(g=>`<option>${g}</option>`).join('')}</select></div>
+      <div class="f"><label for="${n}sex">性別<span class="req">必須</span></label><select id="${n}sex" data-k="sex"><option value="">選ぶ</option><option>男子</option><option>女子</option></select></div>
+    </div>
+    <div class="f"><label for="${n}rel">会員とのつながり<span class="req">必須</span></label><select id="${n}rel" data-k="rel">${RELS.map(r=>`<option>${r}</option>`).join('')}</select></div>
+    <div class="f"><span class="lab">参加部門<span class="req">必須</span></span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="${n}div" value="${TEAM}"><span>チーム対抗の部<small data-d="team">集合から解散まで1日参加。表彰あり。①②③から1種目ずつ</small></span></label>
+        <label class="opt"><input type="radio" name="${n}div" value="${OPEN}"><span>オープン参加の部<small data-d="open">出たい種目だけ参加。表彰は対象外</small></span></label>
+      </div>
+    </div>
+    <div class="f ev-team" hidden><span class="lab">出場種目<span class="req">必須</span><span class="hint">①②③から1つずつ選びます</span></span>
+      ${EVENTS.map(e=>`<div class="grp"><span class="lab">${e.label}<small>${e.time}</small></span><div class="opts${e.key==='throw'?'':' c2'}">${e.opts.map(o=>`<label class="opt"><input type="radio" name="${n}${e.key}" value="${o.replace(/（.*/,'')}"><span>${o}</span></label>`).join('')}</div></div>`).join('')}
+    </div>
+    <div class="f ev-open" hidden><span class="lab">出場種目<span class="req">必須</span><span class="hint">出たい種目をすべて選びます</span></span>
+      ${EVENTS.map(e=>`<div class="grp"><span class="lab">${e.label}<small>${e.time}</small></span><div class="opts${e.key==='throw'?'':' c2'}">${e.opts.map(o=>`<label class="opt"><input type="checkbox" name="${n}open" value="${o.replace(/（.*/,'')}"><span>${o}</span></label>`).join('')}</div></div>`).join('')}
+    </div>`;
+  el.querySelector('.rm').onclick=()=>{el.remove();renumber();syncBoxes();};
+  el.addEventListener('change',()=>{syncCard(el);syncBoxes();});
+  return el;
+}
+function divOf(c){return(c.querySelector(`input[name="p${c.dataset.id}div"]:checked`)||{}).value||'';}
+function syncCard(c){
+  const d=divOf(c);
+  c.querySelector('.ev-team').hidden=d!==TEAM;
+  c.querySelector('.ev-open').hidden=d!==OPEN;
+}
+function renumber(){
+  const cards=[...document.querySelectorAll('#people .card')];
+  cards.forEach((c,i)=>{c.querySelector('h3 .num').textContent=i+1;c.querySelector('.rm').hidden=cards.length===1;});
+}
+function addPerson(){$('people').appendChild(personCard());renumber();applyInfo();syncBoxes();}
+function readPerson(c){
+  const n=`p${c.dataset.id}`, v=k=>c.querySelector(`[data-k="${k}"]`).value.trim();
+  const div=divOf(c), pick=k=>(c.querySelector(`input[name="${n}${k}"]:checked`)||{}).value||'';
+  const events=div===TEAM?EVENTS.map(e=>pick(e.key)):[...c.querySelectorAll(`input[name="${n}open"]:checked`)].map(x=>x.value);
+  return{name:v('name'),kana:toHira(v('kana').normalize('NFKC')).replace(/[\s　]+/g,' '),grade:v('grade'),sex:v('sex'),rel:v('rel'),div,events};
+}
+function syncBoxes(){
+  const ps=[...document.querySelectorAll('#people .card')].map(readPerson);
+  $('memberBox').hidden=!ps.some(p=>p.rel!=='会員本人');
+  $('teamOk').hidden=!ps.some(p=>p.div===TEAM);
+}
+/* 締切を過ぎた部門は選べないようにする */
+function applyInfo(){
+  const close=(c,val,key,open,deadline,normal)=>{
+    const inp=c.querySelector(`input[value="${val}"]`), sm=c.querySelector(`small[data-d="${key}"]`);
+    inp.disabled=!open;
+    if(!open&&inp.checked){inp.checked=false;syncCard(c);}
+    sm.textContent=open?normal:`受付は終了しました${deadline?`（締切 ${deadline}）`:''}`;
+  };
+  document.querySelectorAll('#people .card').forEach(c=>{
+    close(c,TEAM,'team',INFO.teamOpen,INFO.teamDeadline,'集合から解散まで1日参加。表彰あり。①②③から1種目ずつ');
+    close(c,OPEN,'open',INFO.openOpen,INFO.openDeadline,'出たい種目だけ参加。表彰は対象外');
+  });
+  const closed=!INFO.teamOpen&&!INFO.openOpen;
+  $('vClosed').hidden=!closed;
+  if(closed){$('vForm').hidden=true;}
+  else if($('vDone').hidden)$('vForm').hidden=false;
+}
+
+/* ---------- 入力チェック ---------- */
+function clearErr(){document.querySelectorAll('.err.auto').forEach(e=>e.remove());document.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));$('formErr').hidden=true;}
+function mark(el,msg){
+  el.classList.add('bad');
+  const s=document.createElement('span');s.className='err auto';s.textContent=msg;
+  (el.closest('.f')||el.closest('.card')||el).appendChild(s);
+}
+function validate(){
+  clearErr();let first=null;const bad=(el,m)=>{mark(el,m);first=first||el;};
+  const cards=[...document.querySelectorAll('#people .card')];
+  cards.forEach(c=>{
+    const n=`p${c.dataset.id}`, p=readPerson(c), q=k=>c.querySelector(`[data-k="${k}"]`);
+    if(!p.name)bad(q('name'),'氏名を入れてください');
+    if(!p.kana)bad(q('kana'),'ふりがなを入れてください');else if(!isKana(p.kana))bad(q('kana'),'ひらがな・カタカナだけで入れてください');
+    if(!p.grade)bad(q('grade'),'学年を選んでください');
+    if(!p.sex)bad(q('sex'),'性別を選んでください');
+    if(!p.div)bad(c.querySelector(`input[name="${n}div"]`).closest('.opts'),'参加部門を選んでください');
+    else if(p.div===TEAM&&p.events.some(e=>!e))bad(c.querySelector('.ev-team .grp'),'①②③から1つずつ選んでください');
+    else if(p.div===OPEN&&!p.events.length)bad(c.querySelector('.ev-open .grp'),'出たい種目を1つ以上選んでください');
+  });
+  const ps=cards.map(readPerson);
+  if(!$('gName').value.trim())bad($('gName'),'保護者のお名前を入れてください');
+  const tel=$('gTel').value.normalize('NFKC').replace(/[^\d]/g,'');
+  if(tel.length<10||tel.length>11)bad($('gTel'),'電話番号を数字で入れてください');
+  if(!$('venue').value)bad($('venue'),'会場を選んでください');else if($('venue').value==='その他'&&!$('venueOther').value.trim())bad($('venueOther'),'会場・クラスの名前を入れてください');
+  if(!$('memberBox').hidden&&!$('memberName').value.trim())bad($('memberName'),'会員のお名前を入れてください');
+  if(!$('teamOk').hidden&&!$('okAll').checked)bad($('okAll').closest('.opt'),'確認のうえ、チェックを入れてください');
+  if(first){$('formErr').textContent='入力がまだの項目があります。赤い表示のところを確認してください。';$('formErr').hidden=false;first.scrollIntoView({behavior:'smooth',block:'center'});return null;}
+  return{people:ps,guardian:$('gName').value.trim(),tel,venue:$('venue').value==='その他'?$('venueOther').value.trim():$('venue').value,member:$('memberBox').hidden?'':$('memberName').value.trim(),memo:$('memo').value.trim()};
+}
+
+/* ---------- 送信 ---------- */
+function showEntry(view){
+  $('vForm').hidden=view!=='form';$('vDone').hidden=view!=='done';
+  if(view==='form')applyInfo();
+  $('p-entry').scrollIntoView({block:'start'});
+}
+$('vForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=validate();if(!data)return;
+  const btn=$('send');btn.disabled=true;btn.textContent='送信中…';
+  try{
+    const res=await api('entry',data);
+    if(res&&res.code==='pw'){openGate('パスワードが変わりました。もう一度入れてください。');return;}
+    if(!res||!res.ok){$('formErr').textContent=(res&&res.message)||'送信できませんでした。少し待って、もう一度お試しください。';$('formErr').hidden=false;return;}
+    $('doneLead').textContent=`${data.people.length}人のエントリーを受け付けました。`;
+    $('doneList').innerHTML=data.people.map(p=>`<div><b>${esc(p.name)}</b><span>${esc(p.grade)}・${esc(p.sex)}　<span class="tag ${p.div===TEAM?'f':''}">${esc(p.div)}</span><br>${p.events.map(esc).join('／')}</span></div>`).join('');
+    ENTRIES=null;
+    showEntry('done');
+  }catch(err){
+    $('formErr').textContent='送信できませんでした。電波のよいところで、もう一度お試しください。';
+    $('formErr').hidden=false;
+  }finally{btn.disabled=false;btn.textContent='この内容でエントリーする';}
+});
+/* 直したら、その項目の赤い表示を消す */
+['input','change'].forEach(t=>$('vForm').addEventListener(t,e=>{
+  const box=e.target.closest('.grp')?e.target.closest('.f'):(e.target.closest('.f')||e.target.closest('.card'));
+  if(!box)return;
+  box.querySelectorAll('.err.auto').forEach(x=>x.remove());box.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+}));
+$('add').onclick=addPerson;
+$('again').onclick=()=>{$('people').innerHTML='';addPerson();$('okAll').checked=false;clearErr();showEntry('form');};
+$('venue').innerHTML='<option value="">選んでください</option>'+VENUES.map(v=>`<option>${v}</option>`).join('')+'<option value="その他">その他（下に記入）</option>';
+$('venue').onchange=()=>{$('venueOther').hidden=$('venue').value!=='その他';};
+
+/* ---------- エントリー一覧 ---------- */
+function take(res){ENTRIES=res.entries||[];if(res.info)INFO=res.info;fetched=Date.now();applyInfo();}
+/* 画面はそのままで、締切の状態と一覧だけ取りにいく（パスワードがちがっていたら入り口に戻る） */
+function refresh(){
+  fetched=Date.now();
+  api('list',{}).then(res=>{
+    if(res&&res.code==='pw')openGate('パスワードが変わりました。もう一度入れてください。');
+    else if(res&&res.ok){take(res);if(!$('p-list').hidden)drawList();}
+  }).catch(()=>{});
+}
+let loading=false;
+async function loadList(){
+  if(loading)return;loading=true;
+  const box=$('listBox');box.innerHTML='<p class="note">読み込み中…</p>';
+  try{
+    const res=await api('list',{});
+    if(res&&res.code==='pw'){openGate('パスワードが変わりました。もう一度入れてください。');return;}
+    if(!res||!res.ok)throw new Error();
+    take(res);drawList();
+  }catch(e){box.innerHTML='<p class="err">一覧を読み込めませんでした。少し待って「最新の状態に更新」を押してください。</p>';}
+  finally{loading=false;}
+}
+function drawList(){
+  const box=$('listBox'), list=ENTRIES||[];
+  if(!list.length){box.innerHTML='<p class="empty">まだエントリーはありません。</p>';return;}
+  const nOpen=list.filter(e=>e.div!==TEAM).length;
+  box.innerHTML=`<div class="ecount"><span class="num">${list.length}</span><b>人</b><small>チーム対抗 ${list.length-nOpen}人・オープン ${nOpen}人</small></div>`+
+    GRADES.map(g=>({g,l:list.filter(e=>e.grade===g)})).filter(x=>x.l.length).map(x=>
+      `<div class="heat"><h4>${esc(x.g)}　${x.l.length}人</h4><table class="list"><thead><tr><th>名前</th><th>性別</th><th class="r">部門</th></tr></thead><tbody>${
+        x.l.sort((a,b)=>a.kana.localeCompare(b.kana,'ja')).map(e=>`<tr><td>${esc(e.kana)}</td><td>${esc(e.sex)}</td><td class="r">${e.div===TEAM?'<span class="tag f">チーム対抗</span>':'<span class="tag">オープン</span>'}</td></tr>`).join('')
+      }</tbody></table></div>`).join('');
+}
+function renderList(){if(ENTRIES===null)loadList();else drawList();}
+$('reload').onclick=loadList;
+
+/* ---------- はじまり ---------- */
+addPerson();
+PW=store.get();
+if(PW){
+  openApp();  // 前に入れたパスワードで開く
+  if(!fetched&&!loading)refresh();
+}else openGate('');
+</script>
+</body>
+</html>
