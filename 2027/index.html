@@ -96,6 +96,14 @@ ul.dots li+li{margin-top:4px}
 .btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn[disabled]{opacity:.5;cursor:default}
 
+.alert.band{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.alert.band a{flex:none;font-weight:900;color:var(--pink-t);white-space:nowrap}
+/* 申し込みのしかた */
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{background:var(--soft);padding:16px;counter-increment:s}
+.step h3::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;background:var(--ink);color:var(--bg);font-family:var(--font-num);font-style:italic;font-weight:800;font-size:18px}
+.step p{margin-top:6px;font-size:15px;color:var(--ink2)}
+
 /* タイムテーブル */
 .tt{list-style:none;margin:0;padding:0}
 .tt li{display:grid;grid-template-columns:4.3em 1fr;gap:10px;align-items:center;min-height:56px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -286,8 +294,15 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
       <div><h3>チーム対抗の<wbr>部</h3><p><b class="nw">2月16日（火）まで</b></p></div>
       <div><h3>オープン参加の<wbr>部</h3><p><b class="nw">2月22日（月）<wbr>17:00まで</b></p></div>
     </div>
-    <p class="small" style="margin-top:10px">この<wbr>ページの<wbr>「申し込む」から<wbr>入力すると、<wbr>その<wbr>場で<wbr>エントリーが<wbr>完了します。<wbr>「エントリー一覧」ですぐに<wbr>確認できます。</p>
-    <a class="btn" href="#entry">エントリーする</a>
+  </section>
+
+  <section>
+    <h2>申し込みの<wbr>しかた</h2>
+    <p class="lead">連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>① → ② の<wbr>順に<wbr>進んでください。</p>
+    <div class="steps">
+      <div class="step"><h3>BANDに<wbr>加入申請</h3><p>記録会専用の<wbr>BANDに<wbr>加入申請します。<wbr>すでに<wbr>入っている方は、<wbr>そのままで<wbr>大丈夫です。</p><a class="btn o" href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
+      <div class="step"><h3>この<wbr>ページで<wbr>エントリー</h3><p>「申し込む」から<wbr>入力すると、<wbr>その<wbr>場で<wbr>エントリーが<wbr>完了します。<wbr>「エントリー一覧」ですぐに<wbr>確認できます。</p><a class="btn" href="#entry">エントリーする</a></div>
+    </div>
     <a class="btn o" href="#list">エントリー一覧を<wbr>見る</a>
   </section>
 
@@ -307,20 +322,16 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
   </div>
 
   <form id="vForm" novalidate>
+    <div class="alert band"><p>連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>まだ<wbr>入っていない<wbr>方は、<wbr>先に<wbr>加入申請を<wbr>してください。</p><a href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
     <h2>参加する<wbr>人</h2>
     <p class="lead">兄弟姉妹や<wbr>お友達も、<wbr>「参加者を<wbr>追加」で<wbr>まとめて<wbr>申し込めます。</p>
     <div id="people"></div>
     <button type="button" class="btn o" id="add">＋ 参加者を<wbr>追加</button>
 
-    <h2>申し込む<wbr>人<wbr>（保護者）</h2>
+    <h2>会場・連絡</h2>
     <div class="card" style="margin-top:0">
-      <div class="f" style="margin-top:0"><label for="gName">保護者の<wbr>お名前<span class="req">必須</span></label><input type="text" id="gName" autocomplete="name"></div>
-      <div class="f"><label for="gTel">当日つながる<wbr>電話番号<span class="req">必須</span><span class="hint"><wbr>当日の<wbr>緊急連絡だけに<wbr>使います</span></label><input type="tel" id="gTel" inputmode="tel" autocomplete="tel" placeholder="09012345678"></div>
-      <div class="f"><label for="venue">会員が<wbr>通っている<wbr>会場<span class="req">必須</span></label>
-        <select id="venue"></select>
-        <input type="text" id="venueOther" placeholder="会場・クラスの名前" hidden>
-      </div>
-      <div class="f" id="memberBox" hidden><label for="memberName">会員の<wbr>お名前<span class="req">必須</span><span class="hint">兄弟姉妹・<wbr>お友達が<wbr>参加する<wbr>場合、<wbr>つながりの<wbr>ある<wbr>会員の<wbr>名前</span></label><input type="text" id="memberName"></div>
+      <div class="f" style="margin-top:0"><label for="venue">会員が<wbr>通っている<wbr>会場<span class="req">必須</span></label><input type="text" id="venue" placeholder="例：秦野"></div>
+      <div class="f" id="memberBox" hidden><label for="memberName">会員の<wbr>お名前<span class="req">必須</span><span class="hint">兄弟姉妹・<wbr>お友達だけで<wbr>申し込む<wbr>場合、<wbr>つながりの<wbr>ある<wbr>会員の<wbr>名前</span></label><input type="text" id="memberName"></div>
       <div class="f"><label for="memo">自由記入欄<span class="hint">連絡しておきたいことが<wbr>あれば</span></label><textarea id="memo"></textarea></div>
     </div>
 
@@ -340,7 +351,8 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
     </div>
     <a class="btn" href="#list">エントリー一覧で<wbr>確認する</a>
     <button type="button" class="btn o" id="again">続けて<wbr>別の<wbr>人を<wbr>申し込む</button>
-    <p class="note">内容の<wbr>変更・キャンセルは、<wbr>コーチまで<wbr>連絡してください。</p>
+    <p class="note">当日までの<wbr>連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>内容の<wbr>変更・キャンセルも、<wbr>BANDで<wbr>連絡してください。</p>
+    <a class="btn o" href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a>
   </div>
 </div>
 
@@ -370,7 +382,6 @@ const CONFIG={ENDPOINT:'https://script.google.com/macros/s/AKfycbxa-3fL0bCnkGUfb
 const PW_KEY='kirokukai2027.pw';
 const GRADES=['小1','小2','小3','小4','小5','小6','中1','中2','中3','高校生以上'];
 const RELS=['会員本人','会員の兄弟姉妹','会員のお友達','兄弟姉妹のお友達'];
-const VENUES=['秦野','大和','平塚','鎌倉','大磯','小田原'];
 const EVENTS=[
   {key:'throw',label:'① 投げる',time:'9:30〜',opts:['ジャベリックボール投げ','150gボール投げ']},
   {key:'run',  label:'② 走る',  time:'11:00〜',opts:['100m','800m']},
@@ -494,7 +505,7 @@ function readPerson(c){
 }
 function syncBoxes(){
   const ps=[...document.querySelectorAll('#people .card')].map(readPerson);
-  $('memberBox').hidden=!ps.some(p=>p.rel!=='会員本人');
+  $('memberBox').hidden=ps.some(p=>p.rel==='会員本人');  // 会員本人がいっしょなら、会員の名前は聞かない
   $('teamOk').hidden=!ps.some(p=>p.div===TEAM);
 }
 /* 締切を過ぎた部門は選べないようにする */
@@ -536,14 +547,11 @@ function validate(){
     else if(p.div===OPEN&&!p.events.length)bad(c.querySelector('.ev-open .grp'),'出たい種目を1つ以上選んでください');
   });
   const ps=cards.map(readPerson);
-  if(!$('gName').value.trim())bad($('gName'),'保護者のお名前を入れてください');
-  const tel=$('gTel').value.normalize('NFKC').replace(/[^\d]/g,'');
-  if(tel.length<10||tel.length>11)bad($('gTel'),'電話番号を数字で入れてください');
-  if(!$('venue').value)bad($('venue'),'会場を選んでください');else if($('venue').value==='その他'&&!$('venueOther').value.trim())bad($('venueOther'),'会場・クラスの名前を入れてください');
+  if(!$('venue').value.trim())bad($('venue'),'会場を入れてください');
   if(!$('memberBox').hidden&&!$('memberName').value.trim())bad($('memberName'),'会員のお名前を入れてください');
   if(!$('teamOk').hidden&&!$('okAll').checked)bad($('okAll').closest('.opt'),'確認のうえ、チェックを入れてください');
   if(first){$('formErr').textContent='入力がまだの項目があります。赤い表示のところを確認してください。';$('formErr').hidden=false;first.scrollIntoView({behavior:'smooth',block:'center'});return null;}
-  return{people:ps,guardian:$('gName').value.trim(),tel,venue:$('venue').value==='その他'?$('venueOther').value.trim():$('venue').value,member:$('memberBox').hidden?'':$('memberName').value.trim(),memo:$('memo').value.trim()};
+  return{people:ps,venue:$('venue').value.trim(),member:$('memberBox').hidden?'':$('memberName').value.trim(),memo:$('memo').value.trim()};
 }
 
 /* ---------- 送信 ---------- */
@@ -577,8 +585,6 @@ $('vForm').addEventListener('submit',async e=>{
 }));
 $('add').onclick=addPerson;
 $('again').onclick=()=>{$('people').innerHTML='';addPerson();$('okAll').checked=false;clearErr();showEntry('form');};
-$('venue').innerHTML='<option value="">選んでください</option>'+VENUES.map(v=>`<option>${v}</option>`).join('')+'<option value="その他">その他（下に記入）</option>';
-$('venue').onchange=()=>{$('venueOther').hidden=$('venue').value!=='その他';};
 
 /* ---------- エントリー一覧 ---------- */
 function take(res){ENTRIES=res.entries||[];if(res.info)INFO=res.info;fetched=Date.now();applyInfo();}
