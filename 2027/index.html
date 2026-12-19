@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>チーム内記録会 2027.2.23｜VIRDS × HappinessAC</title>
-<meta name="description" content="VIRDS・HappinessAC チーム内記録会。2027年2月23日（火・祝）秦野カルチャーパーク陸上競技場。">
+<title>第1回 VH GAMES 2027.2.23｜VIRDS × HappinessAC</title>
+<meta name="description" content="VIRDS × HappinessAC 第1回 VH GAMES。2027年2月23日（火・祝）秦野カルチャーパーク陸上競技場。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +15,14 @@
    スマホは親指の届く下タブ、広い画面ではヘッダー下にタブ */
 :root{
   --bg:#ffffff; --ink:#0d0d0f; --ink2:#4a4a52; --muted:#6e6e78; --line:#e6e6ea; --soft:#f5f5f7;
-  --pink:#ff1a8c; --pink-t:#d4006f; --pink-soft:#ffe6f2; --on-pink:#ffffff; --bar:#0d0d0f; --on-bar:#ffffff; --err:#c4002b;
+  --pink:#ff1a8c; --pink-t:#d4006f; --pink-soft:#ffe6f2; --on-pink:#ffffff; --bar:#0d0d0f; --on-bar:#ffffff; --err:#c4002b; --green-t:#0a9d62;
   --font-ui:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
   --font-num:"Barlow Condensed","Noto Sans JP","Arial Narrow",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --bg:#0c0c0f; --ink:#f4f4f6; --ink2:#c2c2cc; --muted:#9a9aa6; --line:#2a2a31; --soft:#17171c;
-    --pink:#ff3d9e; --pink-t:#ff6db6; --pink-soft:#3a1028; --bar:#f4f4f6; --on-bar:#0c0c0f; --err:#ff6b8a;
+    --pink:#ff3d9e; --pink-t:#ff6db6; --pink-soft:#3a1028; --bar:#f4f4f6; --on-bar:#0c0c0f; --err:#ff6b8a; --green-t:#2fdc85;
     color-scheme:dark;
   }
 }
@@ -45,8 +45,11 @@ h1,h2,h3,h4{margin:0;line-height:1.3;text-wrap:balance}
 .brand{display:flex;align-items:center;gap:8px;padding:14px 0;font-weight:900;font-size:14px}
 .brand i{width:22px;height:14px;background:var(--pink);transform:skewX(-20deg)}
 .brand i.v{width:12px;background:#2fdc85;margin-right:-4px} /* VIRDS グリーン */
-.title{margin-top:6px;font-size:clamp(28px,8vw,40px);font-weight:900}
-.title .num{color:var(--pink-t);font-size:1.15em}
+.title{margin-top:6px;font-weight:900}
+.title small{display:block;font-size:15px;font-weight:900;letter-spacing:.08em}
+.title .logo{display:block;font-family:var(--font-num);font-style:italic;font-weight:800;font-size:clamp(52px,17vw,84px);line-height:1;letter-spacing:.01em;white-space:nowrap}
+.logo .v{color:var(--green-t)}
+.logo .h{color:var(--pink)}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:14px;align-items:center}
 .meta .d{font-size:64px;line-height:.9}
 .meta .d small{display:block;font-size:21px}
@@ -176,6 +179,30 @@ table.list td{padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:a
 table.list .r{text-align:right}
 .empty{color:var(--muted);font-size:15px;text-align:center;padding:16px 0;background:var(--soft)}
 
+/* ---------- はじまりの動き（VIRDS × HappinessAC → VH GAMES） ---------- */
+html.intro-on{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b0b0d;color:#fff;cursor:pointer;transition:opacity .5s ease,visibility 0s linear .5s}
+#intro.out{opacity:0;visibility:hidden;pointer-events:none}
+.intro-in{text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.intro-no{margin:0 0 .5em;font-size:13px;font-weight:900;letter-spacing:.12em;opacity:0;transition:opacity .5s ease}
+.intro-logo{display:flex;justify-content:center;align-items:baseline;margin:0;font-family:var(--font-num);font-style:italic;font-weight:800;font-size:clamp(30px,9.4vw,64px);line-height:1.3;letter-spacing:.01em;white-space:nowrap;animation:introIn .5s ease both}
+@keyframes introIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro-logo b{font-weight:800}
+.intro-logo .v{color:#2fdc85}
+.intro-logo .h{color:#ff1a8c}
+.intro-logo .ix{color:#9a9aa6}
+.intro-logo .ig{color:#fff;width:0;opacity:0}
+.intro-logo .rest,.intro-logo .ix,.intro-logo .ig{display:inline-block;clip-path:inset(-.5em 0 -.5em 0);transition:width .8s cubic-bezier(.7,0,.2,1),opacity .55s ease}
+.intro-logo i{display:inline-block;font-style:inherit;padding-right:.06em;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.intro-logo .ix i{padding:0 .3em}
+.intro-logo .ig i{padding-left:.24em}
+#intro.merge .intro-in{transform:scale(var(--s,1.9))}
+#intro.merge .rest,#intro.merge .ix{width:0!important;opacity:0}
+#intro.merge .rest i,#intro.merge .ix i{transform:translateX(-55%)}
+#intro.games .ig{opacity:1}
+#intro.games .intro-no{opacity:1}
+#intro.still *{transition:none!important;animation:none!important}
+
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
 
@@ -186,10 +213,18 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
 </head>
 <body>
 
+<!-- ===================== はじまりの動き ===================== -->
+<div id="intro" hidden aria-hidden="true">
+  <div class="intro-in">
+    <p class="intro-no">第1回</p>
+    <p class="intro-logo"><span class="v"><b>V</b><span class="rest"><i>IRDS</i></span></span><span class="ix"><i>×</i></span><span class="h"><b>H</b><span class="rest"><i>appinessAC</i></span></span><span class="ig"><i>GAMES</i></span></p>
+  </div>
+</div>
+
 <!-- ===================== 入り口：特設サイトのパスワード ===================== -->
 <div class="wrap" id="gate" hidden>
   <div class="brand"><i class="v"></i><i></i>VIRDS × HAPPINESS AC</div>
-  <h1 class="title">チーム内記録会 <span class="num">2027</span></h1>
+  <h1 class="title"><small>第1回</small><span class="logo"><span class="v">V</span><span class="h">H</span> GAMES</span></h1>
   <p class="lead" style="margin-top:8px">2027年2月23日<wbr>（火・祝）<wbr>秦野カルチャーパーク陸上競技場</p>
   <form id="gateForm" novalidate>
     <label for="gatePw">特設サイトの<wbr>パスワード</label>
@@ -205,7 +240,7 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
 
 <header class="wrap">
   <div class="brand"><i class="v"></i><i></i>VIRDS × HAPPINESS AC</div>
-  <h1 class="title">チーム内記録会 <span class="num">2027</span></h1>
+  <h1 class="title"><small>第1回</small><span class="logo"><span class="v">V</span><span class="h">H</span> GAMES</span></h1>
   <div class="meta">
     <div class="d num">2.23<small>TUE 祝</small></div>
     <b>秦野カルチャーパーク<br>陸上競技場</b>
@@ -298,9 +333,9 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
 
   <section>
     <h2>申し込みの<wbr>しかた</h2>
-    <p class="lead">連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>① → ② の<wbr>順に<wbr>進んでください。</p>
+    <p class="lead">連絡は、<wbr>専用の<wbr>BANDで<wbr>行います。<wbr>① → ② の<wbr>順に<wbr>進んでください。</p>
     <div class="steps">
-      <div class="step"><h3>BANDに<wbr>加入申請</h3><p>記録会専用の<wbr>BANDに<wbr>加入申請します。<wbr>すでに<wbr>入っている方は、<wbr>そのままで<wbr>大丈夫です。</p><a class="btn o" href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
+      <div class="step"><h3>BANDに<wbr>加入申請</h3><p>VH GAMES専用の<wbr>BANDに<wbr>加入申請します。<wbr>すでに<wbr>入っている方は、<wbr>そのままで<wbr>大丈夫です。</p><a class="btn o" href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
       <div class="step"><h3>この<wbr>ページで<wbr>エントリー</h3><p>「申し込む」から<wbr>入力すると、<wbr>その<wbr>場で<wbr>エントリーが<wbr>完了します。<wbr>「エントリー一覧」ですぐに<wbr>確認できます。</p><a class="btn" href="#entry">エントリーする</a></div>
     </div>
     <a class="btn o" href="#list">エントリー一覧を<wbr>見る</a>
@@ -322,7 +357,7 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
   </div>
 
   <form id="vForm" novalidate>
-    <div class="alert band"><p>連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>まだ<wbr>入っていない<wbr>方は、<wbr>先に<wbr>加入申請を<wbr>してください。</p><a href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
+    <div class="alert band"><p>連絡は、<wbr>専用の<wbr>BANDで<wbr>行います。<wbr>まだ<wbr>入っていない<wbr>方は、<wbr>先に<wbr>加入申請を<wbr>してください。</p><a href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a></div>
     <h2>参加する<wbr>人</h2>
     <p class="lead">兄弟姉妹や<wbr>お友達も、<wbr>「参加者を<wbr>追加」で<wbr>まとめて<wbr>申し込めます。</p>
     <div id="people"></div>
@@ -351,7 +386,7 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
     </div>
     <a class="btn" href="#list">エントリー一覧で<wbr>確認する</a>
     <button type="button" class="btn o" id="again">続けて<wbr>別の<wbr>人を<wbr>申し込む</button>
-    <p class="note">当日までの<wbr>連絡は、<wbr>記録会専用の<wbr>BANDで<wbr>行います。<wbr>内容の<wbr>変更・キャンセルも、<wbr>BANDで<wbr>連絡してください。</p>
+    <p class="note">当日までの<wbr>連絡は、<wbr>専用の<wbr>BANDで<wbr>行います。<wbr>内容の<wbr>変更・キャンセルも、<wbr>BANDで<wbr>連絡してください。</p>
     <a class="btn o" href="https://band.us/n/a8aabbq8b4v04" target="_blank" rel="noopener">BANDを<wbr>ひらく</a>
   </div>
 </div>
@@ -367,7 +402,7 @@ footer .wrap{padding-block:18px 24px;color:var(--muted);font-size:13px}
 </main>
 
 <footer>
-  <div class="wrap">VIRDS × HAPPINESS AC TEAM RECORD MEET 2027</div>
+  <div class="wrap">VIRDS × HAPPINESS AC　VH GAMES 2027</div>
 </footer>
 
 </div>
@@ -398,6 +433,48 @@ const store={
   clear(){try{localStorage.removeItem(PW_KEY);}catch(e){}}
 };
 let PW='', INFO={teamOpen:true,openOpen:true,teamDeadline:'',openDeadline:''}, ENTRIES=null, seq=0, fetched=0;
+
+/* ---------- はじまりの動き ----------
+   「VIRDS × HappinessAC」の文字が V と H に吸い込まれて「VH GAMES」になり、ページが出る。
+   ブラウザを開いて最初の1回だけ。画面を押せば飛ばせる。動きを減らす設定の人には、止まった絵を短く見せる。 */
+(()=>{
+  const el=$('intro'), KEY='vhgames.intro';
+  let seen=false;try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  if(seen){el.remove();return;}
+  try{sessionStorage.setItem(KEY,'1');}catch(e){}
+  const root=document.documentElement, timers=[];
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  const done=()=>{
+    if(el.dataset.done)return;el.dataset.done='1';
+    timers.forEach(clearTimeout);
+    el.classList.add('out');root.classList.remove('intro-on');
+    setTimeout(()=>el.remove(),600);
+  };
+  const logo=el.querySelector('.intro-logo');
+  const fixWidth=x=>{x.style.width=x.firstElementChild.offsetWidth+'px';};  // 今の幅を数字で持たせて、そこから0へ縮める
+  const showGames=()=>{const g=logo.querySelector('.ig');g.style.width=g.firstElementChild.offsetWidth+'px';el.classList.add('games');};
+  // 「VH GAMES」が画面の幅に収まる大きさまで拡大する（文字の形が変わっても、はみ出さない）
+  const fit=()=>{
+    const w=[...logo.querySelectorAll('b')].reduce((a,x)=>a+x.offsetWidth,0)+logo.querySelector('.ig i').offsetWidth;
+    el.style.setProperty('--s',Math.max(1,Math.min(1.9,innerWidth*.84/w)).toFixed(3));
+  };
+  root.classList.add('intro-on');el.hidden=false;
+  el.addEventListener('click',done);
+  at(7000,done);  // 何かあっても必ず消える
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    fit();el.classList.add('still','merge');showGames();at(1200,done);return;
+  }
+  const start=()=>{
+    logo.querySelectorAll('.rest,.ix').forEach(fixWidth);fit();
+    void logo.offsetWidth;
+    at(1000,()=>el.classList.add('merge'));
+    at(1850,showGames);
+    at(3100,done);
+  };
+  // 文字の形が決まってから始める（待ちすぎない）
+  const font=document.fonts&&document.fonts.load?document.fonts.load('italic 800 40px "Barlow Condensed"'):Promise.resolve();
+  Promise.race([font,new Promise(r=>setTimeout(r,700))]).then(start,start);
+})();
 
 /* ---------- 受付（スプレッドシート）とのやりとり ---------- */
 async function api(action,body,pw){
@@ -450,7 +527,7 @@ window.addEventListener('hashchange',()=>showTab(true));
 (()=>{
   const j=new Date(Date.now()+9*3600e3);
   const days=Math.round((Date.UTC(2027,1,23)-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/864e5), el=$('countdown');
-  if(days>0)el.innerHTML=`<span>記録会まで あと</span><span class="num">${days}</span><span>日</span>`;
+  if(days>0)el.innerHTML=`<span>開催まで あと</span><span class="num">${days}</span><span>日</span>`;
   else if(days===0)el.innerHTML='<span>本日開催！</span>';
   else return;
   el.hidden=false;
