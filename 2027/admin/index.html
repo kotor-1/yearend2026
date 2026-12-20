@@ -33,6 +33,9 @@ input[type=password],input[type=text],input[type=number],select{width:100%;min-h
 .btn.g{background:var(--green)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.w{width:100%;margin-top:14px}
+.pwrow{display:flex;gap:8px;align-items:stretch}
+.pwrow input{flex:1;min-width:0}
+.pwrow button{flex:none;min-width:64px;min-height:46px;padding:0 12px;border:1.5px solid #bac1c8;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:14px}
 .err{color:var(--err);font-weight:700;font-size:14px;margin-top:8px}
 .note{color:var(--muted);font-size:13px;margin-top:8px}
 /* 本体 */
@@ -113,10 +116,11 @@ tr.cancel td{color:#9aa0a6;text-decoration:line-through}
   <form class="box" id="loginForm" novalidate>
     <p class="mark"><b>V</b><b>H</b> GAMES<small>管理アプリ</small></p>
     <label class="l" for="apw">管理パスワード</label>
-    <input type="password" id="apw" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="pwrow"><input type="password" id="apw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" id="apwShow" aria-pressed="false">表示</button></div>
     <p class="err" id="loginErr" hidden></p>
     <button class="btn w" id="loginBtn" type="submit">入る</button>
     <p class="note">特設サイトのパスワードとは別のものです。スプレッドシートの「設定」にある「管理パスワード」で決めます。</p>
+    <p class="note">ブラウザが自動で入れたパスワードは、特設サイト用のことがあります。「表示」を押すと、入っている文字を確かめられます。</p>
   </form>
 </div>
 
@@ -189,11 +193,16 @@ $('loginForm').addEventListener('submit',async e=>{
   try{
     const res=await load(true);
     if(res&&res.ok){try{sessionStorage.setItem(KEY,v);}catch(e){} $('apw').value='';openApp();}
-    else{APW='';er.textContent=res&&res.code==='apw'?'管理パスワードがちがいます。':(res&&res.message)||'入れませんでした。';er.hidden=false;}
+    else{APW='';er.textContent=(res&&res.message)||(res&&res.code==='apw'?'管理パスワードがちがいます。':'入れませんでした。');er.hidden=false;}
   }catch(err){APW='';er.textContent='つながりませんでした。電波のよいところで、もう一度お試しください。';er.hidden=false;}
   finally{btn.disabled=false;btn.textContent='入る';}
 });
-function openApp(){$('login').hidden=true;$('app').hidden=false;setTab(TAB);}
+$('apwShow').addEventListener('click',()=>{
+  const show=$('apw').type==='password';
+  $('apw').type=show?'text':'password';$('apwShow').textContent=show?'かくす':'表示';$('apwShow').setAttribute('aria-pressed',String(show));
+});
+function hidePw(){$('apw').type='password';$('apwShow').textContent='表示';$('apwShow').setAttribute('aria-pressed','false');}
+function openApp(){hidePw();$('login').hidden=true;$('app').hidden=false;setTab(TAB);}
 $('logout').onclick=()=>logout('');
 $('reloadAll').onclick=async()=>{
   if(slDirty&&!confirm('スタートリストに保存していない変更があります。読み直すと消えます。よいですか？'))return;
