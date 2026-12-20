@@ -455,7 +455,7 @@ table.list{width:100%;border-collapse:collapse;font-size:16px;table-layout:fixed
  @keyframes reveal{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
 }
 /* スタート。ページ上のロゴと同じ書体・同じ写真を使う。 */
-#intro{position:fixed;inset:0;width:100%;height:100%;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;appearance:none;touch-action:none;overscroll-behavior:contain;color:#fff;line-height:1;user-select:none;-webkit-user-select:none;animation:intro-stop 0s 5.7s forwards}
+#intro{position:fixed;inset:0;width:100%;height:100%;z-index:1000;display:grid;place-items:center;overflow:hidden;isolation:isolate;appearance:none;touch-action:none;overscroll-behavior:contain;color:#fff;line-height:1;user-select:none;-webkit-user-select:none;animation:intro-stop 0s 11.2s forwards}
 html.vh-started .entrance{animation:none}
 @keyframes intro-stop{to{visibility:hidden;pointer-events:none}}
 #intro .curtain,.night-track,.runway,.cutout,.exposure,.shutter{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -679,7 +679,7 @@ html.vh-started .entrance{animation:none}
     done();
   }
   // 描画が止まっても閉じる。例外時のために、表示するより先に予約する。
-  timer=setTimeout(done,5600);
+  timer=setTimeout(done,10800);
   document.documentElement.classList.add('vh-started');
   overlay.addEventListener('click',done);
   overlay.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -690,7 +690,7 @@ html.vh-started .entrance{animation:none}
     overlay.classList.add('still');
     overlay.hidden=false;
     clearTimeout(timer);
-    timer=setTimeout(done,900);
+    timer=setTimeout(done,1600);
     return;
   }
 
@@ -817,16 +817,30 @@ html.vh-started .entrance{animation:none}
     place(clubs,titleX-cw/2,Math.max(H*.018,titleY-.14*titleW-.31*cw),cw/300);
     clubs.style.opacity=ease(t,2710,3120)*(1-ease(t,3380,3640));
   }
-  const start=performance.now();
+  // 動きそのもの（0〜4100）は変えず、見せる時間だけを伸ばす。REALが実際の時間、MOVEが動きの時刻。
+  // 二つのチーム名を読む → VHに吸い込まれる → VHで止まる → 大会名ができる → 見せる → ページへ
+  const REAL=[0,500,2000,3400,4200,5350,6450,7300],MOVE=[0,440,1050,1940,2310,3140,3380,4100];
+  const END=REAL.length-1,TOTAL=REAL[END];
+  const rate=REAL.slice(1).map((x,i)=>(MOVE[i+1]-MOVE[i])/(x-REAL[i]));
+  const slope=REAL.map((_,i)=>i===0?rate[0]:i===END?rate[END-1]:2*rate[i-1]*rate[i]/(rate[i-1]+rate[i]));
+  function warp(r){ // 区切りで速さが急に変わらないよう、なめらかにつなぐ
+    if(r>=TOTAL)return MOVE[END];
+    let i=0;while(r>REAL[i+1])i++;
+    const h=REAL[i+1]-REAL[i],p=(r-REAL[i])/h,p2=p*p,p3=p2*p;
+    return (2*p3-3*p2+1)*MOVE[i]+(p3-2*p2+p)*h*slope[i]+(3*p2-2*p3)*MOVE[i+1]+(p3-p2)*h*slope[i+1];
+  }
+  let clock=0,last=null;
   function draw(t){
     if(w!==overlay.clientWidth||H!==overlay.clientHeight)setup();
     split(t);type(t);launch(t);
   }
   function frame(now){
     if(finished)return;
-    const t=Math.max(0,now-start);
-    if(t>=4100||motion?.matches){done();return;}
-    try{draw(t);raf=requestAnimationFrame(frame);}catch(_){done();}
+    // 最初に描けたコマから数え、途中で描画が詰まっても動きを飛ばさない。
+    if(last!==null)clock+=Math.min(Math.max(0,now-last),120);
+    last=now;
+    if(clock>=TOTAL||motion?.matches){done();return;}
+    try{draw(warp(clock));raf=requestAnimationFrame(frame);}catch(_){done();}
   }
   overlay.hidden=false;
   try{draw(0);raf=requestAnimationFrame(frame);}catch(_){done();}
